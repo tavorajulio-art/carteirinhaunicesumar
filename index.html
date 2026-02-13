@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Carteirinha - UniCesumar</title>
+
+<style>
+body{
+    margin:0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background:#f4f6f8;
+}
+
+/* topo azul */
+.header{
+    background:#2f6fb4;
+    height:70px;
+    display:flex;
+    align-items:center;
+    padding:0 40px;
+}
+
+.header img{
+    height:45px;
+}
+
+/* área central */
+.main{
+    width:950px;
+    margin:60px auto;
+    text-align:center;
+}
+
+.titulo{
+    font-size:42px;
+    color:#2c6fb7;
+    font-weight:300;
+    margin-bottom:20px;
+}
+
+/* caixa informativa */
+.info-box{
+    background:#d7edf7;
+    padding:16px;
+    border-radius:4px;
+    color:#3c6e8a;
+    margin:30px 0;
+    font-size:15px;
+}
+
+/* validação */
+.validacao{
+    background:white;
+    padding:20px;
+    border:1px solid #ddd;
+}
+
+label{
+    font-weight:bold;
+}
+
+input{
+    padding:10px;
+    width:320px;
+    border:1px solid #bbb;
+    font-size:16px;
+}
+
+button{
+    background:#2c9ad6;
+    color:white;
+    border:none;
+    padding:11px 18px;
+    font-size:16px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#2483b6;
+}
+
+/* resultado válido */
+.resultado{
+    margin-top:40px;
+}
+
+.check{
+    width:70px;
+    height:70px;
+    border-radius:50%;
+    background:#3aa655;
+    color:white;
+    font-size:42px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    margin:20px auto 10px auto;
+}
+
+.valido{
+    color:#2f8a3c;
+    font-weight:bold;
+    margin-bottom:20px;
+    font-size:18px;
+}
+
+/* cartão */
+.card{
+    width:450px;
+    margin:0 auto;
+    background:white;
+    border:1px solid #ccc;
+    padding:15px;
+    text-align:left;
+    border-radius:6px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+    <img src="logo.png">
+</div>
+
+<div class="main">
+
+    <div class="titulo">carteirinha</div>
+
+    <div class="info-box">
+        Para validar a carteirinha de estudante, digite no campo abaixo o código de validação impresso no verso da carteirinha.
+    </div>
+
+    <div class="validacao">
+        <label>Código de Validação:</label>
+        <input id="codigo" type="text" value="1879317821469-17">
+        <button onclick="validar()">Validar</button>
+    </div>
+
+    <!-- resultado já exibido -->
+    <div id="resultado" class="resultado">
+
+        <div class="check">✔</div>
+        <div class="valido">CARTEIRINHA VÁLIDA</div>
+
+        <div class="card">
+            <b>RA:</b> 12607053-5<br>
+            <b>Aluno:</b> Ana Roberta Percio<br>
+            <b>Curso:</b> Pós - Graduação Lato Sensu em Gestão Estrategica do Varejo<br>
+            <b>Validade:</b> 09/05/2026
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+function validar(){
+    let codigo = document.getElementById("codigo").value.trim();
+
+    if(codigo === "1879317821469-17"){
+        document.getElementById("resultado").style.display="block";
+    }else{
+        document.getElementById("resultado").style.display="none";
+    }
+}
+
+/* valida automaticamente ao abrir */
+window.onload = function(){
+    validar();
+}
+</script>
+
+</body>
+</html>
